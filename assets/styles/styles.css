@@ -1,0 +1,171 @@
+/* styles.css — stylesheet using CSS Grid to match layout sketch */
+
+:root{
+  --page-bg: #f6f8fb;
+  --card-bg: #bfe7ff;       /* light blue card background */
+  --card-radius: 18px;
+  --gap: 20px;
+  --max-width: 100%;
+  --text: #1f2937;
+  --muted: #374151;
+  --accent: #e14a7b;         /* subtle accent used sparingly */
+  --shadow: 0 8px 20px rgba(16,24,40,0.08);
+  --card-border: 1px solid rgba(0,0,0,0.06);
+  font-size: 16px;
+}
+
+* { box-sizing: border-box; }
+html,body { height: 100%; width: 100%;}
+
+body {
+  margin: 0;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  background: var(--page-bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+/* main grid container — centered and constrained */
+.card-grid {
+  width: min(var(--max-width), 100%);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: auto;
+  grid-template-areas:
+    "about about"
+    "hobbies aspirations";
+  gap: var(--gap);
+  align-items: start;
+}
+
+/* base card styling */
+.card {
+  background: var(--card-bg);
+  border-radius: var(--card-radius);
+  box-shadow: var(--shadow);
+  border: var(--card-border);
+  padding: 24px;
+  position: relative;
+}
+
+/* ABOUT spans both columns and is taller */
+.about {
+  grid-area: about;
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 28px;
+  align-items: center;
+  padding: 32px;
+  min-height: 320px;
+  overflow: hidden;
+}
+
+/* circular profile on left */
+.profile-figure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.profile-photo {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 6px solid rgba(255,255,255,0.85);
+  box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+  background: #fff;
+}
+
+/* About text column */
+.about-content h2,
+.card h2 {
+  margin: 0 0 10px 0;
+  font-size: 1.4rem;
+  color: var(--muted);
+}
+
+.about-content p {
+  margin: 0 0 12px 0;
+  line-height: 1.5;
+  color: #0f1724;
+}
+
+.skills-list {
+  margin: 12px 0 0 0;
+  padding-left: 18px;
+  color: #0f1724;
+}
+
+/* Bottom two cards share styling but are smaller height */
+#hobbies, #aspirations {
+  min-height: 160px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  text-align: left;
+  padding: 22px;
+}
+
+/* Center text in lower cards on wider screens like the sketch */
+@media (min-width: 860px) {
+  #hobbies, #aspirations {
+    text-align: center;
+    justify-content: center;
+  }
+}
+
+/* small styling details */
+.card p { margin: 0 0 12px 0; color: #0f1724; }
+.card ul { margin: 8px 0 0 18px; }
+.card a { color: var(--accent); text-decoration: none; font-weight: 600; }
+.card a:focus, .card a:hover { text-decoration: underline; outline: none; }
+
+/* Responsive: stack vertically on narrow screens */
+@media (max-width: 759px) {
+  .card-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "about"
+      "hobbies"
+      "aspirations";
+  }
+
+  .about {
+    grid-template-columns: 120px 1fr;
+    padding: 20px;
+    min-height: 240px;
+  }
+
+  .profile-photo {
+    width: 120px;
+    height: 120px;
+    border-width: 5px;
+  }
+
+  body { padding: 24px 14px; }
+}
+
+.card a:focus, .card button:focus {
+  box-shadow: 0 0 0 4px rgba(225,74,123,0.12);
+  border-radius: 8px;
+}
+
+.card::after {
+  /* faint inner ring for visual depth (non-intrusive) */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 -6px 10px rgba(225,74,123,0.02);
+}
+.about::after {
+  /* stronger accent on the top card */
+  box-shadow: inset 0 -12px 20px rgba(225,74,123,0.04);
+}
